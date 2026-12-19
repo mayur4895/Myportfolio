@@ -277,7 +277,10 @@ export function PortfolioClient({ data }: { data: PortfolioData }) {
   }
 
   return (
-    <div ref={rootRef} className="min-h-screen bg-[#FAF8F5] text-[#141413]">
+    <div
+      ref={rootRef}
+      className="min-h-screen overflow-x-clip bg-[#FAF8F5] text-[#141413]"
+    >
       <Navbar
         name={data.profile.name}
         availability={data.profile.availability}
@@ -414,7 +417,7 @@ export function PortfolioClient({ data }: { data: PortfolioData }) {
       {/* EXPERIENCE & PITCH */}
       <section
         id="experience"
-        className="reveal-section mx-auto max-w-6xl px-6 py-20 md:py-24"
+        className="reveal-section mx-auto max-w-6xl overflow-x-clip px-6 py-20 md:py-24"
       >
         <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -518,7 +521,7 @@ export function PortfolioClient({ data }: { data: PortfolioData }) {
       {/* FEATURED PROJECTS (2 PROJECTS) */}
       <section
         id="projects"
-        className="mx-auto max-w-6xl px-6 py-20 md:py-24"
+        className="mx-auto max-w-6xl overflow-x-clip px-6 py-20 md:py-24"
       >
         <div className="reveal-section mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -662,7 +665,7 @@ export function PortfolioClient({ data }: { data: PortfolioData }) {
       {/* SKILLS SECTION */}
       <section
         id="skills"
-        className="reveal-section mx-auto max-w-6xl px-6 py-20 md:py-24"
+        className="reveal-section mx-auto max-w-6xl overflow-x-clip px-6 py-20 md:py-24"
       >
         <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
@@ -715,10 +718,10 @@ export function PortfolioClient({ data }: { data: PortfolioData }) {
 
       <Separator className="mx-auto max-w-6xl" />
 
-      {/* CONTACT SECTION (SAVES TO GOOGLE SHEETS / EXCEL) */}
+      {/* CONTACT SECTION */}
       <section
         id="contact"
-        className="reveal-section mx-auto max-w-6xl px-6 py-20 md:py-24"
+        className="reveal-section mx-auto max-w-6xl overflow-x-clip px-6 py-20 md:py-24"
       >
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="scroll-slide-left space-y-5 lg:col-span-5">

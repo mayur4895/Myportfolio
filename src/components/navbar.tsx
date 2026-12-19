@@ -32,35 +32,41 @@ export function Navbar({ name, availability }: NavbarProps) {
     if (!drawer || !backdrop || !links) return;
 
     const ctx = gsap.context(() => {
-      gsap.set(drawer, { xPercent: 100 });
+      gsap.set(drawer, { xPercent: 100, autoAlpha: 0 });
       gsap.set(backdrop, { autoAlpha: 0 });
       gsap.set(links.children, { y: 28, autoAlpha: 0 });
 
-      const tl = gsap.timeline({ paused: true });
-      tl.to(backdrop, {
-        autoAlpha: 1,
-        duration: 0.3,
-        ease: "power2.out",
-      })
+      const tl = gsap.timeline({
+        paused: true,
+        onReverseComplete: () => {
+          gsap.set(drawer, { autoAlpha: 0 });
+        },
+      });
+      tl.set(drawer, { autoAlpha: 1 })
+        .to(backdrop, {
+          autoAlpha: 1,
+          duration: 0.25,
+          ease: "power2.out",
+        })
         .to(
           drawer,
           {
             xPercent: 0,
-            duration: 0.45,
+            duration: 0.4,
             ease: "power3.out",
           },
-          "-=0.2"
+          "-=0.15"
         )
         .to(
           links.children,
           {
             y: 0,
             autoAlpha: 1,
-            duration: 0.35,
-            stagger: 0.06,
+            duration: 0.3,
+            stagger: 0.05,
             ease: "power3.out",
           },
-          "-=0.22"
+          "-=0.2"
         );
 
       tlRef.current = tl;
@@ -143,7 +149,8 @@ export function Navbar({ name, availability }: NavbarProps) {
       <aside
         ref={drawerRef}
         aria-label="Navigation Drawer"
-        className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col justify-between border-l border-[#E6E1D9] bg-[#FAF8F5] p-8 shadow-2xl"
+        className="fixed right-0 top-0 z-50 flex h-dvh w-full max-w-md flex-col justify-between overflow-y-auto border-l border-[#E6E1D9] bg-[#FAF8F5] p-8 shadow-2xl"
+        style={{ visibility: "hidden" }}
       >
         <div className="flex items-center justify-between">
           <span className="font-mono text-xs uppercase tracking-widest text-[#6B6863]">
